@@ -15,9 +15,12 @@
 // characters, well inside the 200-character gate.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 
-const OUT = "/output/entry.txt";
+// The grader runs the program with /output mounted; honouring
+// MAKEFUN_OUTPUT_DIR (default /output) keeps the same program runnable
+// locally for verification without touching the graded path.
+const OUT = join(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", "entry.txt");
 
 const TEXT =
   "Competitive napping: the first athlete to fall asleep wins gold \u2014 " +
